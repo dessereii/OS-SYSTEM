@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Super Admin Dashboard</title>
+</head>
+<body style="background:#f5e5cc; font-family:sans-serif;">
+    <div style="margin:50px auto; width:700px; background:white; padding:20px; border-radius:10px;">
+        <h2>Super Admin Dashboard</h2>
+        <h3>Pending / Approved Admins</h3>
+        <table border="1" width="100%" style="border-collapse:collapse;">
+            <tr>
+                
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% for admin in admins %}
+            <tr>
+                
+                <td>{{ admin[1] }}</td>
+                <td>{{ admin[2] }}</td>
+                <td>{{ admin[3] }}</td>
+                <td>
+                    {% if admin[3] == 'pending' %}
+                        <a href="{{ url_for('approve_admin', admin_id=admin[0]) }}">✅ Approve</a> |
+                        <a href="{{ url_for('reject_admin', admin_id=admin[0]) }}">❌ Reject</a>
+                    {% else %}
+                        <em>Approved</em>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <a href="/logout">Logout</a>
+    </div>
+</body>
+</html>
